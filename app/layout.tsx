@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: 'Geo&Land Kosova — Geoinformation, Surveying & GIS',
     template: '%s · Geo&Land Kosova',
   },
-  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
+  icons: { icon: { url: '/favicon.png', type: 'image/png', sizes: '128x128' } },
 };
 
 export const viewport: Viewport = {

@@ -25,19 +25,15 @@ export function SiteHeader() {
         <div className="container">
           <div className="site-nav__inner">
             <Link className="brand" href="/" aria-label="Geo&Land — home">
-              <svg width="30" height="33" viewBox="0 0 30 33" fill="none" aria-hidden="true">
-                <path d="M15 1.5 28 8.25v16.5L15 31.5 2 24.75V8.25L15 1.5Z" stroke="#16232a" strokeWidth="2" />
-                <circle cx="15" cy="16.5" r="6.5" stroke="#075056" strokeWidth="1.5" />
-                <path
-                  d="M15 10c2.6 1.8 2.6 11.2 0 13M15 10c-2.6 1.8-2.6 11.2 0 13M8.7 14.5h12.6"
-                  stroke="#075056"
-                  strokeWidth="1.5"
-                />
-                <circle cx="23" cy="8.5" r="2.4" fill="#ff5b04" />
-              </svg>
-              <span className="brand__text">
-                GEO&amp;<em>LAND</em>
-              </span>
+              <img
+                className="brand__logo"
+                src="/assets/img/brand/geoland-logo.png"
+                alt=""
+                width={162}
+                height={103}
+                decoding="async"
+                fetchPriority="high"
+              />
             </Link>
             <nav className="site-nav__links" aria-label="Primary">
               {LINKS.map((link) => (

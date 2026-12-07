@@ -30,9 +30,14 @@ export function AdminBar({ username }: { username: string }) {
     <header className="admin-bar">
       <div className="admin-bar__inner">
         <Link className="admin-brand" href="/admin">
-          <span className="brand__text">
-            GEO&amp;<em>LAND</em>
-          </span>
+          <img
+            className="admin-brand__logo"
+            src="/assets/img/brand/geoland-logo-light.png"
+            alt=""
+            width={162}
+            height={103}
+            decoding="async"
+          />
           <span className="mono admin-brand__tag">Admin</span>
         </Link>
         <nav className="admin-nav" aria-label="Admin">
