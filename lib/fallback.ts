@@ -15,12 +15,15 @@ interface ManifestEntry {
 
 interface SeedProject {
   id: string;
+  slug?: string;
   title: string;
   cat: string;
   year?: number;
   org?: string;
   desc?: string;
   img: string;
+  featured?: number;
+  featured_rank?: number;
 }
 
 interface SeedService {
@@ -33,13 +36,6 @@ interface SeedService {
   deliverables: string;
   image: string;
 }
-
-const FEATURED: Record<string, number> = {
-  brezovica: 1,
-  'vineyard-rahovec': 2,
-  'kfis-ddi': 3,
-  'municipal-gis': 4,
-};
 
 const manifest = mediaManifestJson as ManifestEntry[];
 
@@ -60,10 +56,10 @@ const mediaByBase = new Map(fallbackMedia.map((m) => [m.base, m]));
 export const fallbackProjects: ProjectRow[] = (projectsJson as SeedProject[]).map((p, index) => {
   const base = '/' + p.img.replace(/-\d+$/, '').replace(/^\/+/, '');
   const media = mediaByBase.get(base);
-  const rank = FEATURED[p.id];
+  const rank = p.featured ? p.featured_rank ?? 100 : 100;
   return {
     id: index + 1,
-    slug: slugify(p.title),
+    slug: p.slug ?? slugify(p.title),
     title: p.title,
     category: p.cat,
     year: p.year ?? null,

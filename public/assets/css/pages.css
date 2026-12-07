@@ -230,3 +230,17 @@
 [data-theme="dark"] .map-embed iframe {
   filter: invert(.92) hue-rotate(180deg) grayscale(.2) contrast(.9);
 }
+
+/* ===== PROJECT SERVICES ===== */
+.project-services {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 var(--s-7); border-top: var(--hairline);
+}
+.project-services li {
+  position: relative; padding: var(--s-4) 0 var(--s-4) 1.2em;
+  border-bottom: var(--hairline); color: var(--muted); font-size: .98rem;
+}
+.project-services li::before {
+  content: ""; position: absolute; left: 0; top: 1.55em;
+  width: 5px; height: 5px; border: 1px solid var(--orange); transform: rotate(45deg);
+}

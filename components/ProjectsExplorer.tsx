@@ -1,6 +1,7 @@
 import { getMediaByIds, getPublicProjects } from '@/lib/content';
 import type { Locale } from '@/lib/i18n';
 import { localizeProjects } from '@/lib/i18n-data';
+import { projectPeriod } from '@/lib/references';
 import { mediaWidths } from '@/lib/render';
 import { ProjectsExplorerClient, type ExplorerProject } from './ProjectsExplorerClient';
 
@@ -22,6 +23,7 @@ export async function ProjectsExplorer({ locale = 'en' }: { locale?: Locale }) {
       title: p.title,
       cat: p.category,
       year: p.year || '',
+      period: projectPeriod(p.slug, p.year),
       org: p.org || '',
       desc: p.description || '',
       img,

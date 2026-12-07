@@ -5,6 +5,7 @@ import type { MediaRow } from '@/lib/db-types';
 import { getMediaById, getProjectImages, getPublicProjectBySlug } from '@/lib/content';
 import { catLabel } from '@/lib/i18n';
 import { localizeProject } from '@/lib/i18n-data';
+import { projectPeriod } from '@/lib/references';
 import { Picture, mediaWidths, paragraphs } from '@/lib/render';
 import { SITE_URL } from '@/lib/supabase/config';
 
@@ -64,8 +65,9 @@ export default async function ProjectPageSq({ params }: { params: Promise<{ slug
   const media = await getMediaById(project.image_media_id);
   const gallery = await getProjectImages(project.id);
   const category = catLabel(project.category, 'sq');
+  const period = projectPeriod(project.slug, project.year);
   const metaBits = [category];
-  if (project.year) metaBits.push(String(project.year));
+  if (period) metaBits.push(period);
   if (project.org) metaBits.push(project.org);
   const metaLine = metaBits.join(' · ');
   const body = paragraphs(project.description);

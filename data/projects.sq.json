@@ -1,124 +1,147 @@
 {
-  "soil-map-of-the-municipality-of-rahovec": {
+  "expansion-of-national-forest-fire-information-system": {
+    "title": "Zgjerimi i sistemit kombëtar informativ për zjarret në pyje",
+    "desc": "Zgjerimi i sistemit kombëtar informativ për zjarret në pyje, faza vijuese e sistemit të dorëzuar për herë të parë në 2022, me mbështetjen e JICA-s."
+  },
+  "single-information-point-electronic-communications": {
+    "title": "Zhvillimi i pikës së vetme të informacionit për infrastrukturën e komunikimeve elektronike",
+    "desc": "Zhvillimi i pikës së vetme të informacionit për infrastrukturën e komunikimeve elektronike (PIKE) për Ministrinë e Ekonomisë — një sistem qendror për regjistrimin dhe publikimin e të dhënave të infrastrukturës."
+  },
+  "digital-platform-in-gis-for-road-infrastructure": {
+    "title": "Platformë digjitale në GIS për infrastrukturën rrugore",
+    "desc": "Platformë digjitale në GIS për infrastrukturën rrugore, e zhvilluar për komunën e Gjakovës."
+  },
+  "promotional-documentation-podujeva": {
+    "title": "Dokumentacion promocional (Promovimi i potencialit turistik dhe ekonomik të komunës së Podujevës)",
+    "desc": "Dokumentacion promocional që paraqet potencialin turistik dhe ekonomik të komunës së Podujevës."
+  },
+  "tourism-platform-3d-virtualization-ferizaj": {
+    "title": "Zgjerimi dhe mirëmbajtja e platformës turistike përmes integrimit të virtualizimit 3D",
+    "desc": "Zgjerimi dhe mirëmbajtja e platformës turistike të komunës së Ferizajt përmes integrimit të virtualizimit 3D."
+  },
+  "development-of-tourism-interactive-platforms": {
+    "title": "Zhvillimi i platformave interaktive turistike",
+    "desc": "Zhvillimi i platformave interaktive turistike për komunën e Ferizajt."
+  },
+  "supply-with-caplan-software": {
+    "title": "Furnizimi me softuerin Caplan",
+    "desc": "Furnizimi me softuerin Caplan për Komisionin e Pavarur për Miniera dhe Minerale (ICMM)."
+  },
+  "soil-inventory-kamenica-mobile-application": {
+    "title": "Inventari i tokave në komunën e Kamenicës: Zhvillimi i një aplikacioni mobil për matje në terren",
+    "desc": "Inventari i tokave në komunën e Kamenicës, përfshirë zhvillimin e një aplikacioni mobil për matje në terren."
+  },
+  "development-of-national-forest-fire-information-system": {
+    "title": "Zhvillimi i sistemit kombëtar informativ për zjarret në pyje",
+    "desc": "Zhvillimi i sistemit kombëtar informativ për zjarret në pyje, me mbështetjen e JICA-s — raportimi i zjarreve dhe të dhënat pyjore të integruara në një sistem."
+  },
+  "property-valuation-fixed-assets-itp-prizren": {
+    "title": "Shërbime vlerësimi pronësie për asetet fikse të Parkut të Inovacionit dhe Trajnimit Prizren",
+    "desc": "Shërbime vlerësimi pronësie për asetet fikse të Parkut të Inovacionit dhe Trajnimit Prizren, me kontratë nga GIZ."
+  },
+  "development-of-tourist-maps-ferizaj": {
+    "title": "Zhvillimi i hartave turistike për komunën e Ferizajt",
+    "desc": "Zhvillimi i hartave turistike për komunën e Ferizajt."
+  },
+  "land-ownership-identification-land-consolidation": {
+    "title": "Identifikimi i pronësisë së tokës dhe përmirësimi i kuadrit ligjor-administrativ për komasacion dhe rregullimin e tokës",
+    "desc": "Konsulencë që mbështet MBPZHR-në në përmirësimin e kuadrit ligjor dhe administrativ për komasacionin dhe rregullimin e tokës — identifikim i pronësisë, analizë e mosmarrëveshjeve dhe udhëzues për kuadrin ligjor, bazuar në vlerësime pilot me pronarët."
+  },
+  "dam-safety-analyses-full-geodetic-survey": {
+    "title": "Analiza të sigurisë së digës me matje të plotë gjeodezike",
+    "desc": "Analiza të sigurisë së digës me matje të plotë gjeodezike të digës së Radoniqit — matje precize e rrjetit gjeodezik dhe pikave të monitorimit, analiza saktësie, krahasim me të dhënat historike dhe trajnim monitorimi për pronarin e digës, sipas Politikës së Sigurisë së Digave të Bankës Botërore."
+  },
+  "spatial-planning-database-three-municipalities": {
+    "title": "Baza e të dhënave të planifikimit hapësinor (niveli lokal, mbi bazë QGIS) për tre komuna",
+    "desc": "Bazë e të dhënave e planifikimit hapësinor (niveli lokal, QGIS) e zhvilluar dhe operacionalizuar në komunat Mitrovicë e Jugut, Vushtrri dhe Skenderaj — projektim baze të dhënash dhe skeme, plugin QGIS për menaxhimin e përdoruesve, planeve dhe shtresave, shabllone për printim hartash dhe trajnime."
+  },
+  "integration-of-gis-module-kosovo-information-system": {
+    "title": "Integrimi i modulit GIS dhe funksionaliteteve të tjera në Sistemin Informativ të Kosovës",
+    "desc": "Integrimi i modulit GIS dhe funksionaliteteve të tjera në Sistemin Informativ të Kosovës, me kontratë nga Organizata e Kombeve të Bashkuara për Ushqim dhe Bujqësi (FAO)."
+  },
+  "agriculture-land-consolidation-and-inventory-kosovo": {
+    "title": "Komasacioni dhe inventari i tokës bujqësore në Kosovë",
+    "desc": "Komasacioni dhe inventari i tokës bujqësore në Kosovë — analizë e të dhënave kadastrale dhe e hartave të përdorimit të tokës, aplikacion mobil GIS për mbledhjen e të dhënave në terren, analiza laboratorike të tokës dhe një sistem i integruar GIS desktop e Web GIS me harta të përshtatshmërisë dhe klasifikimit të tokës."
+  },
+  "boundary-cadastral-survey-us-embassy": {
+    "title": "Matje kadastrale kufitare për lokacionin e Ambasadës së SHBA-së",
+    "desc": "Matje kadastrale kufitare për lokacionin e Ambasadës së SHBA-së — matje precize kufitare WGS84 me monumente të përhershme, raport matjeje i nënshkruar nga matës i licencuar dhe hartografi kadastrale në CAD."
+  },
+  "maintenance-national-vineyard-cadastral-wine-quality": {
+    "title": "Mirëmbajtja, zgjerimi dhe fuqizimi i kadastrit kombëtar të vreshtave dhe sistemit të kontrollit të cilësisë së verës në Kosovë",
+    "desc": "Mirëmbajtja, zgjerimi dhe fuqizimi i kadastrit kombëtar të vreshtave dhe sistemit të kontrollit të cilësisë së verës — module të reja për deklarimin e të korrave, hartografi GPS, subvencione, transaksione, menaxhimin e dëmeve nga fatkeqësitë natyrore dhe shkëmbimin e të dhënave mes institucioneve, mbi një gjeobazë PostGIS/PostgreSQL."
+  },
+  "development-of-forest-management-plans-2018": {
+    "title": "Zhvillimi i planeve të menaxhimit të pyjeve",
+    "desc": "Zhvillimi i planeve të menaxhimit të pyjeve për Agjencinë Pyjore të Kosovës."
+  },
+  "database-and-application-development-inspectorate": {
+    "title": "Zhvillimi i bazës së të dhënave dhe aplikacionit për inspektoratin dhe departamente të tjera",
+    "desc": "Zhvillimi i bazës së të dhënave dhe aplikacionit për inspektoratin dhe departamente të tjera të Ministrisë së Mjedisit dhe Planifikimit Hapësinor — një aplikacion Web GIS që menaxhon gjeobazën e operatorëve dhe integron të dhënat me sisteme të tjera."
+  },
+  "geodetic-measurement-dgps-geophysical-analysis": {
+    "title": "Matje gjeodezike me metodën DGPS për analizë gjeofizike",
+    "desc": "Matje gjeodezike me metodën DGPS për analizë gjeofizike, për SJ Geophysics Canada."
+  },
+  "agricultural-land-consolidation-kosovo": {
+    "title": "Komasacioni i tokës bujqësore në Kosovë",
+    "desc": "Komasacioni i tokës bujqësore në të gjithë territorin e Kosovës — mbledhja dhe analiza e të dhënave, fushata informuese publike, digjitalizimi, krijimi i parcelave, ekspozimi publik, kontrolli i cilësisë dhe hartat e reja kadastrale."
+  },
+  "land-surveying-for-urban-planning-projects": {
+    "title": "Matje tokësore për projekte të planifikimit urban",
+    "desc": "Matje tokësore për projekte të planifikimit urban për komunën e Prishtinës."
+  },
+  "development-of-an-expropriation-application-2016": {
+    "title": "Zhvillimi i një aplikacioni shpronësimi",
+    "desc": "Studim shpronësimi për zonën ekonomike përballë PBD-së, për parcelat kadastrale në zonat kadastrale Korretica e Epërme dhe Sankoc, komuna e Drenasit, me kontratë nga Ministria e Tregtisë dhe Industrisë."
+  },
+  "development-of-national-vineyard-cadastral-wine-quality": {
+    "title": "Zhvillimi i kadastrit kombëtar të vreshtave dhe sistemit të kontrollit të cilësisë së verës në Kosovë",
+    "desc": "Zhvillimi i kadastrit kombëtar të vreshtave dhe sistemit të kontrollit të cilësisë së verës në Kosovë — mbledhje të dhënash, projektim baze të dhënash, zhvillim softueri Web GIS dhe analiza statistikore mbi PostGIS/PostgreSQL."
+  },
+  "development-of-an-expropriation-application-2015": {
+    "title": "Zhvillimi i një aplikacioni shpronësimi",
+    "desc": "Kompilimi i studimit të shpronësimit për rrugën R102, segmenti Klina e Epërme – Skenderaj – Polluzhë (L = 13 km), për Ministrinë e Infrastrukturës — përcaktim i kufirit të shpronësimit, regjistër parcelash me të dhëna pronësie dhe hartografi kadastrale."
+  },
+  "development-of-forest-management-plans-2012-2015": {
+    "title": "Zhvillimi i planeve të menaxhimit të pyjeve",
+    "desc": "Zhvillimi i planeve të menaxhimit të pyjeve për Agjencinë Pyjore të Kosovës."
+  },
+  "kfis-design-development-installation-after-sales": {
+    "title": "Projektimi, zhvillimi, instalimi, dorëzimi dhe shërbimi pas shitjes për Sistemin Informativ të Pyjeve të Kosovës",
+    "desc": "Sistemi Informativ i Pyjeve të Kosovës (KFIS) — sistem që mundëson zbatimin e strategjisë dhe politikave pyjore në Kosovë përmes krijimit, prodhimit, ruajtjes, përditësimit, përpunimit dhe shkëmbimit të informacionit për pyjet, i ndërtuar me teknologji të hapura Java dhe PostGIS/PostgreSQL."
+  },
+  "brezovica-tourist-complex-expropriation": {
+    "title": "Aplikim shpronësimi për kompleksin turistik të Brezovicës. Elaborat i përditësuar i shpronësimit",
+    "desc": "Aplikim shpronësimi për kompleksin turistik të Brezovicës — përgatitja dhe dorëzimi i Aplikacionit për Shpronësim, në përputhje me Ligjin Nr. 03/1-139 për Shpronësimin e Pronës së Paluajtshme, duke përfshirë kufirin e shpronësimit me parcelat kadastrale."
+  },
+  "support-to-implementation-forest-policy-strategy": {
+    "title": "Mbështetje për zbatimin e politikës dhe strategjisë pyjore në Kosovë",
+    "desc": "Mbështetje për zbatimin e Politikës dhe Strategjisë Pyjore në Kosovë (2010) — zgjerimi i rrjetit NFI në territorin e Kosovës, me mbështetjen e FAO-s dhe Qeverisë së Finlandës."
+  },
+  "siles-soil-information-system": {
+    "title": "SILES – Sistemi i informacionit për tokën",
+    "org": "Modul në GeoEngine v2.0",
+    "desc": "Inventari i tokës, të dhënat laboratorike, vlerësimi i tokës dhe përshtatshmëria e kulturave (vreshta, ujitje) në një GIS në web, me eksplorues hartash, statistika dhe terren 3D."
+  },
+  "kos-arise": {
+    "title": "KOS-ARISE",
+    "org": "EU-UCPM",
+    "desc": "KOS-ARISE fuqizon kapacitetet e Kosovës për menaxhimin e rrezikut nga fatkeqësitë dhe paralajmërimin e hershëm, përmes një platforme kombëtare WebGIS që integron të dhëna gjeohapësinore, informacione hidrometeorologjike dhe shërbime ndërvepruese në mbështetje të vendimmarrjes operacionale."
+  },
+  "national-farmer-register-payment-system": {
+    "title": "Sistemi Kombëtar i Regjistrit të Fermerëve dhe Pagesave",
+    "org": "Ministria e Bujqësisë · financuar nga BE",
+    "desc": "Regjistër në web i fermerëve dhe i menaxhimit të granteve, në përdorim në gjithë Kosovën."
+  },
+  "soil-map-rahovec-municipality": {
     "title": "Harta e tokave e komunës së Rahovecit",
-    "org": "Komuna e Rahovecit — konsorcium",
-    "desc": "Geo&Land është pjesë e një konsorciumi për krijimin e hartës së tokave të komunës së Rahovecit — faza fillestare e këtij procesi."
-  },
-  "integration-of-the-gis-module-in-kfis": {
-    "title": "Integrimi i modulit GIS në KFIS",
-    "org": "FAO",
-    "desc": "Bazuar në kontratën me FAO-n, Geo&Land zhvilloi integrimin e modulit GIS dhe funksionaliteteve të tjera në versionin aktual të Sistemit Informativ të Pyjeve të Kosovës."
-  },
-  "further-development-of-the-vineyard-register-and-interoperability-with-the-natio": {
-    "title": "Zhvillim i mëtejshëm i regjistrit të vreshtave dhe ndërveprimi me regjistrin kombëtar të fermave",
-    "org": "Ministria e Bujqësisë",
-    "desc": "Krijimi i kadastrit të vreshtave për të ndërtuar një bazë të përgjithshme të dhënash për pronat e vreshtave në tërë territorin e Kosovës, me ndërveprim me regjistrin kombëtar të fermave."
-  },
-  "development-of-vineyard-cadastre-and-national-register-based-on-gis": {
-    "title": "Zhvillimi i kadastrit të vreshtave dhe regjistrit kombëtar mbi bazën e GIS-it",
-    "desc": "Zhvillimi i një baze të përgjithshme të dhënash për pronat e vreshtave në tërë territorin e Kosovës, mbi bazën e GIS-it."
-  },
-  "creation-of-vineyard-cadastre-for-the-rahovec-area-based-on-gis": {
-    "title": "Krijimi i kadastrit të vreshtave për zonën e Rahovecit mbi bazën e GIS-it",
-    "org": "Komuna e Rahovecit",
-    "desc": "Bazë e dhënash për pronat e vreshtave në komunën e Rahovecit, e zhvilluar si sistem i veçantë mbi bazën e Web GIS."
-  },
-  "design-development-installation-delivery-and-after-sales-service-of-kfis": {
-    "title": "Projektimi, zhvillimi, instalimi, dorëzimi dhe shërbimi pas shitjes për KFIS",
-    "org": "FAO",
-    "desc": "Në bashkëpunim me Organizatën e Kombeve të Bashkuara për Ushqim dhe Bujqësi (FAO), Geo&Land ndërtoi një aplikacion sistemi për të përmirësuar strategjinë dhe politikat e pylltarisë në Kosovë — një sistem IT i përhershëm për pylltarinë."
-  },
-  "national-farmer-and-payment-system-spfn": {
-    "title": "Sistemi Kombëtar i Regjistrit të Fermerëve dhe Pagesave (SPFN)",
-    "desc": "Aplikacion në web për regjistrin e fermerëve dhe menaxhimin e granteve në Kosovë. Ndërtuar mbi standarde të hapura HTML5, jQuery, jQuery UI dhe jqGrid; responsiv, performant dhe i bazuar në Ajax."
-  },
-  "kosovo-vineyard-cadastre-wine-quality-control-system-svv-v1-3": {
-    "title": "Kadastri i Vreshtave të Kosovës dhe Sistemi i Kontrollit të Cilësisë së Verës (SVV v1.3)",
-    "org": "Ministria e Bujqësisë",
-    "desc": "Aplikacion i ndërtuar si pjesë e projektit “Mirëmbajtja, zgjerimi dhe përmirësimi i vreshtave dhe industrisë së verës në rajonin e vreshtave në Kosovë” me Ministrinë e Bujqësisë."
-  },
-  "development-of-gis-system-for-local-government": {
-    "title": "Zhvillimi i sistemit GIS për qeverisjen lokale"
+    "org": "Konsorcium",
+    "desc": "Mostrim në terren dhe hartografim GIS për hartën e parë të detajuar të tokave të komunës."
   },
   "municipal-gis-system-peja": {
     "title": "Sistemi komunal GIS, Pejë",
     "org": "Komuna e Pejës",
-    "desc": "Një nga sistemet e para komunale GIS në Kosovë — bazë e dhënash me të dhëna hapësinore dhe tekstuale, të paraqitura bashkë në një sistem të vetëm."
-  },
-  "addressing-system": {
-    "title": "Sistemi i adresave",
-    "desc": "Sistem adresash i zhvilluar nga Geo&Land, pjesë e punës sonë për regjistrat për institucionet publike."
-  },
-  "expropriation-application-for-the-economic-zone-in-drenas": {
-    "title": "Aplikacion shpronësimi për zonën ekonomike në Drenas",
-    "desc": "Qëllimi kryesor ishte zhvillimi i një aplikacioni për shpronësimin e pronave në zonën ekonomike në Drenas. Informacioni kadastral ekzistues u mblodh, u analizua dhe u hartografua, së bashku me të dhënat e pronësisë."
-  },
-  "land-surveying-for-urban-planning-prishtina": {
-    "title": "Matje urbane, Prishtinë",
-    "desc": "Matje në zonat urbane të Prishtinës, përfshirë mbledhjen e të dhënave për infrastrukturën dhe hartografi digjitale."
-  },
-  "surveying-services": {
-    "title": "Shërbime matjeje",
-    "desc": "Shërbime matjeje gjeodezike dhe kadastrale për klientë publikë dhe privatë."
-  },
-  "expropriation-for-brezovica-resort": {
-    "title": "Shpronësimi i tokës për Qendrën e Brezovicës",
-    "org": "Deloitte / USAID",
-    "desc": "Në korrik 2013, Geo&Land u kontraktua nga Deloitte/USAID për të zbatuar procesin e shpronësimit të tokës për 3,000 ha të Qendrës së Brezovicës, duke përdorur softuer CAD dhe GIS për harta digjitale dhe analiza statistikore."
-  },
-  "creation-of-digital-maps-for-gis-advancement": {
-    "title": "Krijimi i hartave digjitale për avancimin e GIS-it",
-    "desc": "Matja e të gjithë matësve të ujit me teknologji GPS dhe krijimi i një harte digjitale për avancimin e GIS-it."
-  },
-  "cadastral-reconstruction-in-5-cadastral-zones": {
-    "title": "Rikonstruksioni kadastral në 5 zona kadastrale",
-    "desc": "Përditësimi i bazës së të dhënave kadastrale me informacion aktual mbi inventarin dhe pronësinë."
-  },
-  "consultancy-services-in-topographic-surveying-and-agriculture": {
-    "title": "Shërbime konsulence në matjet topografike dhe bujqësi",
-    "desc": "Konsulencë për matje topografike dhe projekte bujqësore."
-  },
-  "resurveying-of-immovable-property-for-tax-purposes-mitrovica-region": {
-    "title": "Rimatje e pronave të paluajtshme për qëllime tatimore — rajoni i Mitrovicës",
-    "desc": "Matja e të gjitha pronave të paluajtshme në rajonin e Mitrovicës dhe krijimi i një aplikacioni për mbledhjen dhe menaxhimin e të dhënave."
-  },
-  "topographic-surveying-new-co-ferronickel-l-l-c": {
-    "title": "Matje topografike — New CO Ferronickel L.L.C",
-    "desc": "Matje topografike për New CO Ferronickel L.L.C."
-  },
-  "geodetic-measurements-and-map-production-for-ils-and-cat-2": {
-    "title": "Matje gjeodezike dhe prodhim hartash për ILS dhe CAT 2",
-    "desc": "Matje gjeodezike dhe prodhim hartash për ILS dhe CAT 2."
-  },
-  "digitalization-of-cadastral-data-for-the-peja-municipality": {
-    "title": "Digjitalizimi i të dhënave kadastrale për komunën e Pejës",
-    "org": "Komuna e Pejës",
-    "desc": "Digjitalizimi i të dhënave kadastrale për komunën e Pejës si pjesë e nismës së saj komunale GIS."
-  },
-  "gps-installation-monitoring-and-training-of-municipality-staff": {
-    "title": "Instalimi dhe monitorimi i GPS-së dhe trajnimi i stafit komunal",
-    "desc": "Instalimi dhe monitorimi i pajisjeve GPS, si dhe trajnimi i stafit të komunës."
-  },
-  "establishment-of-geophysical-grid-by-means-of-gps": {
-    "title": "Ngritja e rrjetit gjeofizik me anë të GPS-së",
-    "desc": "Krijimi i rrjetit gjeofizik me anë të teknologjisë GPS."
-  },
-  "surveying-and-3d-mapping-of-the-dumps-in-fushe-kosove-kline-podujeve-gjakove-fer": {
-    "title": "Matje dhe hartografi 3D e deponive në Fushë Kosovë, Klinë, Podujevë, Gjakovë, Ferizaj, Lipjan dhe Kaçanik",
-    "desc": "Matje dhe hartografi 3D e deponive në shtatë komuna të Kosovës."
-  },
-  "creation-of-building-cadastre-in-5-major-cities": {
-    "title": "Krijimi i kadastrit të ndërtesave në 5 qytete kryesore",
-    "desc": "Krijimi i kadastrit të ndërtesave në pesë qytetet kryesore të Kosovës: Prishtinë, Prizren, Mitrovicë, Pejë dhe Gjilan."
-  },
-  "support-to-the-implementation-of-the-forest-policy-and-strategy-in-kosovo": {
-    "title": "Mbështetje për zbatimin e politikës dhe strategjisë pyjore në Kosovë",
-    "org": "FAO — me Consult Engineering",
-    "desc": "Në konsorcium me Consult Engineering, Geo&Land punoi në projektin “Mbështetje për zbatimin e politikës dhe strategjisë pyjore në Kosovë” me FAO-n."
-  },
-  "development-of-management-plans-for-forestry": {
-    "title": "Zhvillimi i planeve të menaxhimit për pylltarinë",
-    "org": "Agjencia Pyjore e Kosovës",
-    "desc": "Hulumtim mbi parcelat ekzistuese pyjore dhe digjitalizimi i të dhënave, për Agjencinë Pyjore të Kosovës."
+    "desc": "Një nga sistemet e para komunale GIS në Kosovë, me të dhëna hapësinore dhe tekstuale bashkë."
   }
 }

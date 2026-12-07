@@ -11,6 +11,7 @@ export interface ExplorerProject {
   title: string;
   cat: string;
   year: string | number;
+  period: string;
   org: string;
   desc: string;
   img: string;
@@ -57,7 +58,7 @@ export function ProjectsExplorerClient({ projects, locale }: { projects: Explore
       dImageRef.current.alt = project.title;
     }
     if (dMetaRef.current) {
-      dMetaRef.current.textContent = [catLabel(project.cat, locale), project.year, project.org].filter(Boolean).join(' · ');
+      dMetaRef.current.textContent = [catLabel(project.cat, locale), project.period, project.org].filter(Boolean).join(' · ');
     }
     if (dTitleRef.current) dTitleRef.current.textContent = project.title;
     if (dDescRef.current) {
@@ -181,7 +182,7 @@ export function ProjectsExplorerClient({ projects, locale }: { projects: Explore
             <span className="mono proj-row__index">{String(projects.indexOf(p) + 1).padStart(2, '0')}</span>
             <span className="proj-row__title">{p.title}</span>
             <span className="proj-row__cat">{catLabel(p.cat, locale)}</span>
-            <span className="mono proj-row__year">{p.year}</span>
+            <span className="mono proj-row__year">{p.period || p.year}</span>
             <span className="proj-row__arrow" aria-hidden="true">
               →
             </span>

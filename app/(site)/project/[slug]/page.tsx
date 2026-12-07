@@ -4,6 +4,7 @@ import { Fragment, cache } from 'react';
 import { CATS } from '@/lib/db-types';
 import type { MediaRow } from '@/lib/db-types';
 import { getMediaById, getProjectImages, getPublicProjectBySlug } from '@/lib/content';
+import { projectPeriod, projectServices } from '@/lib/references';
 import { Picture, mediaWidths, paragraphs } from '@/lib/render';
 import { SITE_URL } from '@/lib/supabase/config';
 
@@ -60,8 +61,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const media = await getMediaById(project.image_media_id);
   const gallery = await getProjectImages(project.id);
   const category = CATS[project.category] || project.category;
+  const period = projectPeriod(project.slug, project.year);
+  const services = projectServices(project.slug);
   const metaBits = [category];
-  if (project.year) metaBits.push(String(project.year));
+  if (period) metaBits.push(period);
   if (project.org) metaBits.push(project.org);
   const metaLine = metaBits.join(' · ');
   const body = paragraphs(project.description);
@@ -115,6 +118,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {services.length ? (
+        <section className="section section--paper2" aria-labelledby="services-title">
+          <div className="container">
+            <header className="section-head">
+              <div className="section-head__row">
+                <span className="mono section-head__index">[ 01 ]</span>
+                <span className="mono eyebrow">Services provided</span>
+                <span className="section-head__rule"></span>
+              </div>
+              <h2 id="services-title">Services provided for this project.</h2>
+            </header>
+            <ul className="project-services">
+              {services.map((service) => (
+                <li key={service}>{service}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {gallery.length ? (
         <section className="section section--paper2" aria-labelledby="gallery-title">

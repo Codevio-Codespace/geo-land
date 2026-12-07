@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getFeaturedProjects, getMediaByIds } from '@/lib/content';
 import { catLabel, localePath, type Locale } from '@/lib/i18n';
 import { localizeProjects } from '@/lib/i18n-data';
+import { projectPeriod } from '@/lib/references';
 import { Picture } from '@/lib/render';
 
 export async function FeaturedProjects({ locale = 'en' }: { locale?: Locale }) {
@@ -25,7 +26,7 @@ export async function FeaturedProjects({ locale = 'en' }: { locale?: Locale }) {
               </figure>
               <p className="mono feat-card__meta">
                 <span>{meta}</span>
-                <span>{p.year || ''}</span>
+                <span>{projectPeriod(p.slug, p.year)}</span>
               </p>
               <h3>{p.title}</h3>
               {desc ? <p className="muted">{desc}</p> : null}
@@ -42,7 +43,7 @@ export async function FeaturedProjects({ locale = 'en' }: { locale?: Locale }) {
               <Link className="feat-row" href={localePath(locale, `/project/${p.slug}`)} key={p.id}>
                 <h3>{p.title}</h3>
                 <span>{meta}</span>
-                <span className="mono">{p.year || ''} →</span>
+                <span className="mono">{projectPeriod(p.slug, p.year)} →</span>
               </Link>
             );
           })}

@@ -29,8 +29,6 @@ function slugify(title) {
   return (t.slice(0, 80) || 'project').replace(/^-+|-+$/g, '');
 }
 
-const FEATURED = { brezovica: 1, 'vineyard-rahovec': 2, 'kfis-ddi': 3, 'municipal-gis': 4 };
-
 loadEnv();
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -118,17 +116,16 @@ async function main() {
 
   for (const p of projects) {
     const base = '/' + p.img.replace(/-\d+$/, '').replace(/^\/+/, '');
-    const rank = FEATURED[p.id];
     const { error } = await supabase.from('projects').insert({
-      slug: slugify(p.title),
+      slug: p.slug || slugify(p.title),
       title: p.title,
       category: p.cat,
       year: p.year ?? null,
       org: p.org ?? '',
       description: p.desc ?? '',
       image_media_id: mediaIds.get(base) ?? null,
-      featured: rank ? 1 : 0,
-      featured_rank: rank ?? 100,
+      featured: p.featured ? 1 : 0,
+      featured_rank: p.featured ? p.featured_rank ?? 100 : 100,
       published: 1,
       created_at: now,
       updated_at: now,
