@@ -101,6 +101,8 @@ interface CommonDict {
     subject: string;
     message: string;
     success: string;
+    error: string;
+    sending: string;
   };
 }
 
@@ -171,7 +173,9 @@ export const dict: Record<Locale, CommonDict> = {
       email: 'Please enter a valid email address.',
       subject: 'Please add a subject.',
       message: 'Please write a message.',
-      success: 'Your email client should now open with the message ready to send.',
+      success: 'Thank you — your message has been sent. We will reply within one working day.',
+      error: 'Sorry, something went wrong. Please try again or email us at info@geoland-kosova.com.',
+      sending: 'Sending…',
     },
   },
   sq: {
@@ -240,7 +244,9 @@ export const dict: Record<Locale, CommonDict> = {
       email: 'Ju lutemi shkruani një adresë email të vlefshme.',
       subject: 'Ju lutemi shtoni një subjekt.',
       message: 'Ju lutemi shkruani një mesazh.',
-      success: 'Aplikacioni juaj i emailit duhet të hapet me mesazhin gati për dërgim.',
+      success: 'Faleminderit — mesazhi juaj u dërgua. Do të përgjigjemi brenda një dite pune.',
+      error: 'Diçka shkoi keq. Ju lutemi provoni përsëri ose shkruani në info@geoland-kosova.com.',
+      sending: 'Duke dërguar…',
     },
   },
 };

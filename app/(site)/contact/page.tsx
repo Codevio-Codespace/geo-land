@@ -162,11 +162,12 @@ export default function ContactPage() {
             <form
               id="contact-form"
               className="contact-form"
-              action="mailto:info@geoland-kosova.com"
-              method="post"
-              encType="text/plain"
+              action="https://formspree.io/f/mdezkerr"
+              method="POST"
               noValidate
             >
+              <input type="hidden" name="_subject" value="Geo&Land website contact" />
+              <input type="hidden" name="language" value="en" />
               <div className="field">
                 <label htmlFor="cf-name">Name *</label>
                 <input id="cf-name" name="name" type="text" autoComplete="name" required />
@@ -191,13 +192,14 @@ export default function ContactPage() {
                 Send message
               </button>
               <p className="form-note">
-                This form composes an email in your mail client — or write to{' '}
+                This form sends your message directly to Geo&amp;Land — or write to{' '}
                 <a href="mailto:info@geoland-kosova.com">info@geoland-kosova.com</a> directly. All
                 fields marked * are required.
               </p>
               <p className="form-success" id="form-success" hidden>
-                Your email client should now open with the message ready to send.
+                Thank you — your message has been sent.
               </p>
+              <p className="form-error" id="form-error" role="alert" hidden></p>
             </form>
           </div>
         </div>

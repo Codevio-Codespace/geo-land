@@ -163,11 +163,12 @@ export default function ContactPageSq() {
             <form
               id="contact-form"
               className="contact-form"
-              action="mailto:info@geoland-kosova.com"
-              method="post"
-              encType="text/plain"
+              action="https://formspree.io/f/mdezkerr"
+              method="POST"
               noValidate
             >
+              <input type="hidden" name="_subject" value="Kërkesë nga faqja e Geo&Land" />
+              <input type="hidden" name="language" value="sq" />
               <div className="field">
                 <label htmlFor="cf-name">Emri juaj *</label>
                 <input id="cf-name" name="name" type="text" autoComplete="name" required />
@@ -192,13 +193,14 @@ export default function ContactPageSq() {
                 Dërgo mesazhin
               </button>
               <p className="form-note">
-                Ky formular përgatit një email në aplikacionin tuaj të emailit — ose shkruani drejtpërdrejt te{' '}
+                Ky formular e dërgon mesazhin drejtpërdrejt te Geo&amp;Land — ose shkruani drejtpërdrejt te{' '}
                 <a href="mailto:info@geoland-kosova.com">info@geoland-kosova.com</a>. Të gjitha fushat me * janë të
                 detyrueshme.
               </p>
               <p className="form-success" id="form-success" hidden>
-                Aplikacioni juaj i emailit duhet të hapet me mesazhin gati për dërgim.
+                Faleminderit — mesazhi juaj u dërgua.
               </p>
+              <p className="form-error" id="form-error" role="alert" hidden></p>
             </form>
           </div>
         </div>

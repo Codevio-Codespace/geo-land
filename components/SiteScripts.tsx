@@ -234,10 +234,21 @@ function initServices(): () => void {
   return () => cleanups.forEach((fn) => fn());
 }
 
-function initForm(t: { name: string; email: string; subject: string; message: string; success: string }): () => void {
+function initForm(t: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  success: string;
+  error: string;
+  sending: string;
+}): () => void {
   const form = $<HTMLFormElement>('#contact-form');
   if (!form) return () => {};
   const success = $<HTMLElement>('#form-success');
+  const failure = $<HTMLElement>('#form-error');
+  const submit = $<HTMLButtonElement>('button[type="submit"]', form);
+  const endpoint = form.getAttribute('action') || '';
   const setError = (name: string, message: string) => {
     const field = $(`[name="${name}"]`, form);
     if (!field) return;
@@ -248,8 +259,13 @@ function initForm(t: { name: string; email: string; subject: string; message: st
     if (error) error.textContent = message || '';
   };
 
-  const onSubmit = (e: Event) => {
+  const onSubmit = async (e: Event) => {
     e.preventDefault();
+    if (success) success.hidden = true;
+    if (failure) {
+      failure.hidden = true;
+      failure.textContent = '';
+    }
     const elements = form.elements as unknown as Record<string, HTMLInputElement & HTMLTextAreaElement>;
     const data = {
       name: elements.name.value.trim(),
@@ -279,16 +295,35 @@ function initForm(t: { name: string; email: string; subject: string; message: st
       if (firstInvalid) firstInvalid.focus();
       return;
     }
-    const body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\n\n' + data.message;
-    window.location.href =
-      'mailto:info@geoland-kosova.com' +
-      '?subject=' +
-      encodeURIComponent(data.subject) +
-      '&body=' +
-      encodeURIComponent(body);
-    if (success) {
-      success.textContent = t.success;
-      success.hidden = false;
+    if (!endpoint) return;
+
+    const label = submit ? submit.textContent : '';
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = t.sending;
+    }
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error('Request failed');
+      form.reset();
+      if (success) {
+        success.textContent = t.success;
+        success.hidden = false;
+      }
+    } catch {
+      if (failure) {
+        failure.textContent = t.error;
+        failure.hidden = false;
+      }
+    } finally {
+      if (submit) {
+        submit.disabled = false;
+        submit.textContent = label;
+      }
     }
   };
 
