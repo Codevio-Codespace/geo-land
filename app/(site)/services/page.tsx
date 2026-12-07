@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Geo&Land Kosova — Services' },
   description:
     'GIS and software development, surveying, mapping and remote sensing, agriculture and forestry, orthophotos and UAV aerial data collection — the six disciplines Geo&Land practises.',
-  alternates: { canonical: '/services' },
+  alternates: { canonical: '/services', languages: { en: '/services', sq: '/sq/services' } },
   openGraph: {
     type: 'website',
     title: 'Geo&Land Kosova — Services',

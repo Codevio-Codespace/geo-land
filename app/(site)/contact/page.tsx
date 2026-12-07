@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Geo&Land Kosova — Contact' },
   description:
     'Contact Geo&Land in Prishtina, Kosovo — phone +383 38 739 193, email info@geoland-kosova.com. Two offices on Bardhyl Çaushi and Qamil Hoxha streets.',
-  alternates: { canonical: '/contact' },
+  alternates: { canonical: '/contact', languages: { en: '/contact', sq: '/sq/contact' } },
   openGraph: {
     type: 'website',
     title: 'Geo&Land Kosova — Contact',

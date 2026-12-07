@@ -6,18 +6,49 @@ export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-  const pages = ['/', '/about', '/services', '/projects', '/technology', '/contact'].map((path) => ({
-    url: SITE_URL + path,
-    lastModified,
-    changeFrequency: 'monthly' as const,
-    priority: path === '/' ? 1 : 0.8,
-  }));
+  const pages: MetadataRoute.Sitemap = [
+    { path: '/', en: '/', sq: '/sq' },
+    { path: '/about', en: '/about', sq: '/sq/about' },
+    { path: '/services', en: '/services', sq: '/sq/services' },
+    { path: '/projects', en: '/projects', sq: '/sq/projects' },
+    { path: '/technology', en: '/technology', sq: '/sq/technology' },
+    { path: '/contact', en: '/contact', sq: '/sq/contact' },
+  ].flatMap(({ en, sq }) => [
+    {
+      url: SITE_URL + en,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: en === '/' ? 1 : 0.8,
+      alternates: { languages: { en: SITE_URL + en, sq: SITE_URL + sq } },
+    },
+    {
+      url: SITE_URL + sq,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+      alternates: { languages: { en: SITE_URL + en, sq: SITE_URL + sq } },
+    },
+  ]);
   const projects = await getPublicProjects();
-  const projectPages = projects.map((p) => ({
-    url: `${SITE_URL}/project/${p.slug}`,
-    lastModified,
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  }));
+  const projectPages: MetadataRoute.Sitemap = projects.flatMap((p) => {
+    const en = `/project/${p.slug}`;
+    const sq = `/sq/project/${p.slug}`;
+    return [
+      {
+        url: SITE_URL + en,
+        lastModified,
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+        alternates: { languages: { en: SITE_URL + en, sq: SITE_URL + sq } },
+      },
+      {
+        url: SITE_URL + sq,
+        lastModified,
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+        alternates: { languages: { en: SITE_URL + en, sq: SITE_URL + sq } },
+      },
+    ];
+  });
   return [...pages, ...projectPages];
 }

@@ -2,13 +2,14 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { getDict, localeFromPathname } from '@/lib/i18n';
 
 const $ = <T extends Element = Element>(selector: string, context: ParentNode = document) =>
   context.querySelector<T>(selector);
 const $$ = <T extends Element = Element>(selector: string, context: ParentNode = document) =>
   Array.from(context.querySelectorAll<T>(selector));
 
-function initNav(): () => void {
+function initNav(labels: { open: string; close: string }): () => void {
   const nav = $('.site-nav');
   if (!nav) return () => {};
   const toggle = $('.nav-toggle', nav);
@@ -25,7 +26,7 @@ function initNav(): () => void {
 
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', open ? labels.close : labels.open);
     drawer.classList.toggle('is-open', open);
     document.body.classList.toggle('nav-open', open);
     if (open) {
@@ -233,7 +234,7 @@ function initServices(): () => void {
   return () => cleanups.forEach((fn) => fn());
 }
 
-function initForm(): () => void {
+function initForm(t: { name: string; email: string; subject: string; message: string; success: string }): () => void {
   const form = $<HTMLFormElement>('#contact-form');
   if (!form) return () => {};
   const success = $<HTMLElement>('#form-success');
@@ -258,19 +259,19 @@ function initForm(): () => void {
     };
     let ok = true;
     if (!data.name) {
-      setError('name', 'Please enter your name.');
+      setError('name', t.name);
       ok = false;
     } else setError('name', '');
     if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-      setError('email', 'Please enter a valid email address.');
+      setError('email', t.email);
       ok = false;
     } else setError('email', '');
     if (!data.subject) {
-      setError('subject', 'Please add a subject.');
+      setError('subject', t.subject);
       ok = false;
     } else setError('subject', '');
     if (!data.message) {
-      setError('message', 'Please write a message.');
+      setError('message', t.message);
       ok = false;
     } else setError('message', '');
     if (!ok) {
@@ -285,7 +286,10 @@ function initForm(): () => void {
       encodeURIComponent(data.subject) +
       '&body=' +
       encodeURIComponent(body);
-    if (success) success.hidden = false;
+    if (success) {
+      success.textContent = t.success;
+      success.hidden = false;
+    }
   };
 
   form.addEventListener('submit', onSubmit);
@@ -294,12 +298,21 @@ function initForm(): () => void {
 
 export function SiteScripts() {
   const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
+  const d = getDict(locale);
 
   useEffect(() => {
-    const cleanups = [initNav(), initReveal(), initLightbox(), initServices(), initForm()];
+    document.documentElement.lang = locale;
+    const cleanups = [
+      initNav({ open: d.menuOpen, close: d.menuClose }),
+      initReveal(),
+      initLightbox(),
+      initServices(),
+      initForm(d.form),
+    ];
     initYear();
     return () => cleanups.forEach((fn) => fn());
-  }, [pathname]);
+  }, [pathname, locale, d]);
 
   return null;
 }

@@ -4,7 +4,7 @@ import { Milestones } from '@/components/Milestones';
 export const metadata: Metadata = {
   title: { absolute: 'Geo&Land Kosova — About' },
   description: 'Geo&Land is a certified Geoinformation company in Prishtina — ISO 9001:2008 by Bureau Veritas, licensed by the Kosovo Cadastral Agency and MAFRD. Meet our teams.',
-  alternates: { canonical: '/about' },
+  alternates: { canonical: '/about', languages: { en: '/about', sq: '/sq/about' } },
   openGraph: {
     type: 'website',
     title: 'Geo&Land Kosova — About',

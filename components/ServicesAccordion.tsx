@@ -1,11 +1,14 @@
 import { getMediaByIds, getPublicServices } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
+import { localizeServices } from '@/lib/i18n-data';
 import { Picture, splitLines } from '@/lib/render';
 
-export async function ServicesAccordion() {
-  const services = await getPublicServices();
+export async function ServicesAccordion({ locale = 'en' }: { locale?: Locale }) {
+  const services = localizeServices(await getPublicServices(), locale);
   const media = await getMediaByIds(
     services.map((s) => s.image_media_id).filter((id): id is number => Boolean(id))
   );
+  const scopeLabel = locale === 'sq' ? 'Fushëveprimi' : 'Scope';
 
   return (
     <>
@@ -28,11 +31,11 @@ export async function ServicesAccordion() {
                 <span className="svc__chev" aria-hidden="true"></span>
               </button>
             </h3>
-            <div className="svc-panel" id={`svc-panel-${s.anchor}`} role="region" aria-label={`${s.name} scope`}>
+            <div className="svc-panel" id={`svc-panel-${s.anchor}`} role="region" aria-label={`${s.name} — ${scopeLabel}`}>
               <div className="svc-panel__inner">
                 <div className="svc-panel__grid">
                   <div>
-                    <h4>Scope</h4>
+                    <h4>{scopeLabel}</h4>
                     {items.length ? (
                       <>
                         <ul>

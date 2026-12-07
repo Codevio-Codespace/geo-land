@@ -1,13 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { catLabel, getDict, localePath, type Locale } from '@/lib/i18n';
 
-const CATS: Record<string, string> = {
-  'gis-agri': 'GIS & Agriculture',
-  software: 'Software Development',
-  cadastre: 'Geodetic & Cadastral Surveying',
-  forestry: 'Forestry',
-};
+const CAT_KEYS = ['gis-agri', 'software', 'cadastre', 'forestry'];
 
 export interface ExplorerProject {
   id: string;
@@ -19,7 +16,8 @@ export interface ExplorerProject {
   img: string;
 }
 
-export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject[] }) {
+export function ProjectsExplorerClient({ projects, locale }: { projects: ExplorerProject[]; locale: Locale }) {
+  const d = getDict(locale).explorer;
   const [filter, setFilter] = useState('all');
   const [status, setStatus] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
@@ -36,14 +34,14 @@ export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const initial = params.get('filter');
-    if (initial && (initial === 'all' || CATS[initial])) setFilter(initial);
+    if (initial && (initial === 'all' || CAT_KEYS.includes(initial))) setFilter(initial);
   }, []);
 
   const applyFilter = (next: string, announce = true) => {
     setFilter(next);
     if (announce) {
       const count = projects.filter((p) => next === 'all' || p.cat === next).length;
-      setStatus(count + ' projects shown');
+      setStatus(`${count} ${d.projectsShown}`);
     }
     const url = new URL(window.location.href);
     if (next === 'all') url.searchParams.delete('filter');
@@ -59,12 +57,11 @@ export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject
       dImageRef.current.alt = project.title;
     }
     if (dMetaRef.current) {
-      dMetaRef.current.textContent = [CATS[project.cat], project.year, project.org].filter(Boolean).join(' · ');
+      dMetaRef.current.textContent = [catLabel(project.cat, locale), project.year, project.org].filter(Boolean).join(' · ');
     }
     if (dTitleRef.current) dTitleRef.current.textContent = project.title;
     if (dDescRef.current) {
-      dDescRef.current.textContent =
-        project.desc || 'Scope details are available on request — contact us for the full project record.';
+      dDescRef.current.textContent = project.desc || d.fallbackDesc;
     }
     dialog.showModal();
   };
@@ -132,14 +129,17 @@ export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject
   return (
     <>
       <div className="proj-toolbar">
-        <div className="filters" role="group" aria-label="Filter projects by category">
-          {[
-            ['all', 'All'],
-            ['gis-agri', 'GIS & Agriculture'],
-            ['software', 'Software Development'],
-            ['cadastre', 'Geodetic & Cadastral'],
-            ['forestry', 'Forestry'],
-          ].map(([key, label]) => (
+        <div className="filters" role="group" aria-label={d.filterLabel}>
+          <button
+            type="button"
+            className={filter === 'all' ? 'is-active' : undefined}
+            data-filter="all"
+            aria-pressed={filter === 'all'}
+            onClick={() => applyFilter('all')}
+          >
+            {d.all}
+          </button>
+          {CAT_KEYS.map((key) => (
             <button
               key={key}
               type="button"
@@ -148,12 +148,12 @@ export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject
               aria-pressed={filter === key}
               onClick={() => applyFilter(key)}
             >
-              {label}
+              {catLabel(key, locale)}
             </button>
           ))}
         </div>
         <p className="mono proj-count">
-          <span id="proj-count">{visibleProjects.length}</span> projects
+          <span id="proj-count">{visibleProjects.length}</span> {d.projectsWord}
         </p>
       </div>
       <p className="visually-hidden" id="proj-status" aria-live="polite">
@@ -162,8 +162,8 @@ export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject
 
       <noscript>
         <p className="proj-empty">
-          The interactive project register requires JavaScript. Browse our <a href="/services">services</a> or{' '}
-          <a href="/contact">contact us</a> for the full project list.
+          {d.noscriptPrefix} <a href={localePath(locale, '/services')}>{d.services}</a>{' '}
+          {locale === 'sq' ? 'ose' : 'or'} <a href={localePath(locale, '/contact')}>{d.contact}</a> {d.noscriptSuffix}
         </p>
       </noscript>
 
@@ -175,12 +175,12 @@ export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject
             className="proj-row"
             data-cat={p.cat}
             data-slug={p.id}
-            aria-label={'Open project details: ' + p.title}
+            aria-label={d.openPrefix + p.title}
             onClick={() => openProject(p)}
           >
             <span className="mono proj-row__index">{String(projects.indexOf(p) + 1).padStart(2, '0')}</span>
             <span className="proj-row__title">{p.title}</span>
-            <span className="proj-row__cat">{CATS[p.cat]}</span>
+            <span className="proj-row__cat">{catLabel(p.cat, locale)}</span>
             <span className="mono proj-row__year">{p.year}</span>
             <span className="proj-row__arrow" aria-hidden="true">
               →
@@ -197,13 +197,13 @@ export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject
         <div className="proj-dialog__body">
           <p className="mono proj-dialog__meta" id="dialog-meta" ref={dMetaRef}></p>
           <h2 id="dialog-title" ref={dTitleRef}>
-            Project
+            {locale === 'sq' ? 'Projekti' : 'Project'}
           </h2>
           <p className="muted" id="dialog-desc" ref={dDescRef}></p>
           <p>
-            <a className="link-arrow" href="/contact">
-              Ask about this project
-            </a>
+            <Link className="link-arrow" href={localePath(locale, '/contact')}>
+              {d.ask}
+            </Link>
           </p>
         </div>
         <button
@@ -211,7 +211,7 @@ export function ProjectsExplorerClient({ projects }: { projects: ExplorerProject
           type="button"
           data-dialog-close
           autoFocus
-          aria-label="Close project details"
+          aria-label={d.close}
           onClick={() => dialogRef.current?.close()}
         >
           ✕

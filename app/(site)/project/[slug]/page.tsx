@@ -35,7 +35,13 @@ export async function generateMetadata({
   return {
     title: { absolute: `${project.title} — Geo&Land Kosova` },
     description: metaDesc,
-    alternates: { canonical: `/project/${project.slug}` },
+    alternates: {
+      canonical: `/project/${project.slug}`,
+      languages: {
+        en: `/project/${project.slug}`,
+        sq: `/sq/project/${project.slug}`,
+      },
+    },
     openGraph: {
       type: 'article',
       title: `${project.title} — Geo&Land Kosova`,

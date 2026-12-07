@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Geo&Land Kosova — Geoinformation, Surveying & GIS' },
   description:
     'Geo&Land is one of the largest companies in south east Europe specialized in Geoinformation — GIS, land administration, cadastre, agriculture, surveying and software development. ISO 9001:2008 certified. Prishtina, Kosovo.',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', sq: '/sq' } },
   openGraph: {
     type: 'website',
     title: 'Geo&Land Kosova — Geoinformation, Surveying & GIS',

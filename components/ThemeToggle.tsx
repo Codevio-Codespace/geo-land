@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { getDict, localeFromPathname } from '@/lib/i18n';
 
 type Theme = 'light' | 'dark';
 
@@ -22,6 +24,8 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeToggle() {
+  const pathname = usePathname();
+  const d = getDict(localeFromPathname(pathname));
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
@@ -34,7 +38,7 @@ export function ThemeToggle() {
     setTheme(next);
   };
 
-  const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+  const label = theme === 'dark' ? d.themeLight : d.themeDark;
 
   return (
     <button type="button" className="theme-toggle" aria-label={label} title={label} onClick={onToggle}>

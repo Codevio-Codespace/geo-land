@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: { absolute: 'Geo&Land Kosova — Technology & Capabilities' },
   description: 'UAV surveying at up to 1 cm/pixel, AIRBUS satellite imagery partnership since 2013, orthophotos and the GIS software systems Geo&Land builds for Kosovo.',
-  alternates: { canonical: '/technology' },
+  alternates: { canonical: '/technology', languages: { en: '/technology', sq: '/sq/technology' } },
   openGraph: {
     type: 'website',
     title: 'Geo&Land Kosova — Technology & Capabilities',

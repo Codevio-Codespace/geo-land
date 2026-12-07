@@ -4,7 +4,7 @@ import { ProjectsExplorer } from '@/components/ProjectsExplorer';
 export const metadata: Metadata = {
   title: { absolute: 'Geo&Land Kosova — Projects' },
   description: 'Documented projects by Geo&Land across GIS and agriculture, software development, geodetic and cadastral surveying, and forestry in Kosovo and the region.',
-  alternates: { canonical: '/projects' },
+  alternates: { canonical: '/projects', languages: { en: '/projects', sq: '/sq/projects' } },
   openGraph: {
     type: 'website',
     title: 'Geo&Land Kosova — Projects',

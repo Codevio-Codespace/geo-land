@@ -1,9 +1,11 @@
 import { getMediaByIds, getPublicProjects } from '@/lib/content';
+import type { Locale } from '@/lib/i18n';
+import { localizeProjects } from '@/lib/i18n-data';
 import { mediaWidths } from '@/lib/render';
 import { ProjectsExplorerClient, type ExplorerProject } from './ProjectsExplorerClient';
 
-export async function ProjectsExplorer() {
-  const projects = await getPublicProjects();
+export async function ProjectsExplorer({ locale = 'en' }: { locale?: Locale }) {
+  const projects = localizeProjects(await getPublicProjects(), locale);
   const media = await getMediaByIds(
     projects.map((p) => p.image_media_id).filter((id): id is number => Boolean(id))
   );
@@ -25,5 +27,5 @@ export async function ProjectsExplorer() {
       img,
     };
   });
-  return <ProjectsExplorerClient projects={rows} />;
+  return <ProjectsExplorerClient projects={rows} locale={locale} />;
 }
