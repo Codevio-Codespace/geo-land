@@ -1,0 +1,44 @@
+{
+  "gis": {
+    "name": "Zhvillim softueri dhe GIS",
+    "short_scope": "Infrastrukturë e të dhënave hapësinore, Web-GIS dhe softuer për tokën, bujqësinë dhe pylltarinë.",
+    "scope_items": "Mbledhja dhe digjitalizimi i të dhënave\nMenaxhimi dhe mirëmbajtja e të dhënave\nKonvertimi dhe integrimi i të dhënave\nValidimi dhe përpunimi i të dhënave\nAnaliza dhe vlerësime\nMenaxhimi i projekteve GIS\nIntegrimi i sistemeve (EAI)\nHostimi dhe mash-up i të dhënave dhe shërbimeve\nZhvillimi dhe programimi i komponentëve gjeo\nProjektimi i infrastrukturave gjeo\nOperim GIS (outsourcing)",
+    "scope_paragraph": "",
+    "deliverables": "Dorëzime — GIS desktop · GIS/LBS mobil · server shërbimesh gjeo · server gjeodatash · ruajtje DBMS · komponentë GDI · Web-GIS për bujqësi, pylltari dhe qeverisje lokale"
+  },
+  "surveying": {
+    "name": "Matje dhe kadastër",
+    "short_scope": "Rrjete gjeodezike, matje inxhinierike dhe monitorim për ndërtime kërkuese.",
+    "scope_items": "Rrjete gjeodezike — projektim, njohje, ngritje\nMatje, përpunim dhe barazim, analizë\nPlanifikim urban\nInxhinieri — ndërtim tunelesh dhe hekurudhash\nMiniera, rrugë dhe ura\nHidrocentrale\nMonitorim",
+    "scope_paragraph": "",
+    "deliverables": "Dorëzime — rrjete gjeodezike · vendosje inxhinierike · monitorim deformimesh"
+  },
+  "mapping": {
+    "name": "Hartografi dhe sensorim në distancë",
+    "short_scope": "Hartografi 2D dhe 3D, interpretim i imazheve satelitore dhe analizë e mbulesës së tokës.",
+    "scope_items": "Hartografi digjitale 2D\nHartografi digjitale 3D\nHartografi mobile\nHartografi për pylltari, bujqësi, miniera dhe gjeologji\nInterpretim dhe klasifikim i imazheve satelitore\nHarta të mbulesës dhe shfrytëzimit të tokës\nIdentifikim dhe përcaktim i llojeve të pyjeve\nMonitorim dhe menaxhim i pellgjeve ujëmbledhëse",
+    "scope_paragraph": "",
+    "deliverables": "Dorëzime — harta 2D dhe 3D · mbulesë e tokës · përcaktim i llojeve të pyjeve"
+  },
+  "agri": {
+    "name": "Bujqësi dhe pylltari",
+    "short_scope": "Regjistrim i tokës, komasacion, inventarizim pyjesh dhe bujqësie, regjistra mbi bazë GIS.",
+    "scope_items": "Regjistrim i tokës bujqësore\nZhvillim rural\nKomasacion\nInventarizim i bujqësisë dhe pyjeve\nKrijim i regjistrave mbi bazë GIS\nMenaxhim projektesh",
+    "scope_paragraph": "",
+    "deliverables": "Dorëzime — regjistra · inventarizime · plane komasacioni dhe zhvillimi rural"
+  },
+  "ortho": {
+    "name": "Vëzhgim i Tokës",
+    "short_scope": "Imazhe ajrore dhe ortofoto për Kosovën, Shqipërinë dhe Maqedoninë e Veriut.",
+    "scope_items": "",
+    "scope_paragraph": "Për qëllime të planifikimit urban-hapësinor, Geo&Land ofron imazhe ajrore dhe ortofoto për Kosovën, Shqipërinë dhe Maqedoninë e Veriut. Për menaxhimin e planeve urbane, zhvillimore dhe të legalizimit, ofrojmë portal komunal GIS.",
+    "deliverables": "Dorëzime — ortofoto · imazhe ajrore · portal komunal GIS"
+  },
+  "uav": {
+    "name": "Matje me dron (UAV)",
+    "short_scope": "Operatorë të certifikuar; dorëzime të matjeve UAV LiDAR deri në 1 cm/piksel.",
+    "scope_items": "Hartografi\nBujqësi dhe pylltari\nMiniera dhe llogaritje vëllimesh\nDiagnostikim i vegjetacionit dhe kulturave\nNaftë dhe gaz\nInfrastrukturë dhe shërbime publike\nEmergjenca dhe reagim ndaj fatkeqësive",
+    "scope_paragraph": "Operatorë të certifikuar UAV kontrollojnë mbledhjen, analizën dhe arkivimin e të dhënave — me dorëzime të matjeve UAV LiDAR deri në 1 cm/piksel.",
+    "deliverables": "Dorëzime — matje · ortofoto · re pikash · DEM"
+  }
+}
