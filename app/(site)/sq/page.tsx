@@ -78,19 +78,19 @@ export default function HomePageSq() {
       <section className="creds" aria-label="Certifikime, licenca dhe partneritete">
         <div className="container">
           <div className="creds__grid">
-            <div className="creds__item">
+            <div className="creds__item" data-reveal>
               <span className="mono">Certifikuar</span>
               <p>ISO 9001:2008 nga Bureau Veritas — GIS, gjeodezi, kadastër dhe menaxhim projektesh.</p>
             </div>
-            <div className="creds__item">
+            <div className="creds__item" data-reveal data-reveal-delay="80">
               <span className="mono">Licencuar</span>
               <p>Agjencia Kadastrale e Kosovës — regjistrim kadastral dhe i të drejtave pronësore.</p>
             </div>
-            <div className="creds__item">
+            <div className="creds__item" data-reveal data-reveal-delay="160">
               <span className="mono">Licencuar</span>
               <p>MBPZHR — përpilimi i planeve afatgjata të menaxhimit të pyjeve.</p>
             </div>
-            <div className="creds__item">
+            <div className="creds__item" data-reveal data-reveal-delay="240">
               <span className="mono">Partner</span>
               <p>AIRBUS që nga 2013 — Kosova, Kroacia, Shqipëria dhe Maqedonia e Veriut.</p>
             </div>
@@ -153,10 +153,10 @@ export default function HomePageSq() {
             </figure>
           </div>
           <div className="teaser__facts">
-            <div className="fact"><span className="fact__value">06</span><span className="mono fact__label">Disiplina shërbimi</span></div>
-            <div className="fact"><span className="fact__value">20<em>+</em></span><span className="mono fact__label">Projekte të dokumentuara</span></div>
-            <div className="fact"><span className="fact__value">05</span><span className="mono fact__label">Sisteme softueri</span></div>
-            <div className="fact"><span className="fact__value">ISO</span><span className="mono fact__label">Certifikuar 9001:2008</span></div>
+            <div className="fact" data-reveal><span className="fact__value"><span data-count="6" data-pad="2">06</span></span><span className="mono fact__label">Disiplina shërbimi</span></div>
+            <div className="fact" data-reveal data-reveal-delay="90"><span className="fact__value"><span data-count="20">20</span><em>+</em></span><span className="mono fact__label">Projekte të dokumentuara</span></div>
+            <div className="fact" data-reveal data-reveal-delay="180"><span className="fact__value"><span data-count="5" data-pad="2">05</span></span><span className="mono fact__label">Sisteme softueri</span></div>
+            <div className="fact" data-reveal data-reveal-delay="270"><span className="fact__value">ISO</span><span className="mono fact__label">Certifikuar 9001:2008</span></div>
           </div>
         </div>
       </section>

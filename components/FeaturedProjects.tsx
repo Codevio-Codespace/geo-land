@@ -15,12 +15,18 @@ export async function FeaturedProjects({ locale = 'en' }: { locale?: Locale }) {
   return (
     <>
       <div className="feat-grid">
-        {large.map((p) => {
+        {large.map((p, i) => {
           const rowMedia = p.image_media_id ? media.get(p.image_media_id) : null;
           const meta = catLabel(p.category, locale);
           const desc = (p.description || '').split('\n')[0].slice(0, 160);
           return (
-            <Link className="feat-card" href={localePath(locale, `/project/${p.slug}`)} key={p.id}>
+            <Link
+              className="feat-card"
+              href={localePath(locale, `/project/${p.slug}`)}
+              key={p.id}
+              data-reveal
+              data-reveal-delay={i * 90}
+            >
               <figure>
                 <Picture media={rowMedia} sizes="(max-width: 1023px) 100vw, 50vw" />
               </figure>
@@ -36,11 +42,17 @@ export async function FeaturedProjects({ locale = 'en' }: { locale?: Locale }) {
       </div>
       {compact.length ? (
         <div className="feat-rows">
-          {compact.map((p) => {
+          {compact.map((p, i) => {
             let meta = catLabel(p.category, locale);
             if (p.org) meta = `${meta} · ${p.org}`;
             return (
-              <Link className="feat-row" href={localePath(locale, `/project/${p.slug}`)} key={p.id}>
+              <Link
+                className="feat-row"
+                href={localePath(locale, `/project/${p.slug}`)}
+                key={p.id}
+                data-reveal
+                data-reveal-delay={180 + i * 90}
+              >
                 <h3>{p.title}</h3>
                 <span>{meta}</span>
                 <span className="mono">{projectPeriod(p.slug, p.year)} →</span>

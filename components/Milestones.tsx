@@ -6,8 +6,8 @@ export async function Milestones({ locale = 'en' }: { locale?: Locale }) {
   const milestones = localizeMilestones(await getPublicMilestones(), locale);
   return (
     <>
-      {milestones.map((m) => (
-        <li key={m.id}>
+      {milestones.map((m, i) => (
+        <li key={m.id} data-reveal data-reveal-delay={Math.min(i, 8) * 50}>
           <span className="mono">{m.year}</span>
           <p>{m.text}</p>
         </li>

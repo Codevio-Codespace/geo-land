@@ -175,12 +175,27 @@ hr { border: 0; border-top: var(--hairline); }
 .link-arrow:hover::after { transform: translateX(4px); }
 
 /* motion */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
 [data-reveal] {
   opacity: 0; transform: translateY(22px);
   transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 [data-reveal].is-revealed { opacity: 1; transform: none; }
+
+.section-head[data-reveal] .section-head__rule {
+  transform: translateY(-.35em) scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-4) var(--ease-out);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+}
+.section-head[data-reveal].is-revealed .section-head__rule {
+  transform: translateY(-.35em) scaleX(1);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -72,7 +72,8 @@
 
 /* ===== FEATURED PROJECTS ===== */
 .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); }
-.feat-card { display: grid; gap: var(--s-4); text-decoration: none; color: var(--ink); }
+.feat-card { display: grid; gap: var(--s-4); text-decoration: none; color: var(--ink); transition: transform var(--dur-2) var(--ease); }
+.feat-card:hover { transform: translateY(-4px); }
 .feat-card figure { overflow: hidden; border-radius: var(--radius); }
 .feat-card img { aspect-ratio: 16 / 9; object-fit: cover; object-position: left center; width: 100%; transition: transform var(--dur-4) var(--ease-out), filter var(--dur-3) var(--ease); }
 .feat-card:hover img { transform: scale(1.03); }
@@ -83,9 +84,11 @@
 .feat-rows { border-top: var(--hairline); margin-top: var(--s-6); }
 .feat-row {
   display: grid; grid-template-columns: 1fr auto auto; gap: var(--s-5); align-items: center;
-  padding: var(--s-4) 0; border-bottom: var(--hairline);
+  padding: var(--s-4) var(--s-2); border-bottom: var(--hairline);
   text-decoration: none; color: var(--ink);
+  transition: background var(--dur-1) var(--ease), padding-left var(--dur-2) var(--ease);
 }
+.feat-row:hover { background: var(--paper-2); padding-left: var(--s-4); }
 .feat-row:hover h3 { color: var(--orange-2); }
 .feat-row h3 { font-size: var(--step-1); }
 .feat-row span { color: var(--muted); }
@@ -167,8 +170,10 @@
 .systems { border-top: var(--hairline); }
 .system-row {
   display: grid; grid-template-columns: 3.5rem 1.6fr 1fr; gap: var(--s-5);
-  padding: var(--s-6) 0; border-bottom: var(--hairline); align-items: start;
+  padding: var(--s-6) var(--s-3); border-bottom: var(--hairline); align-items: start;
+  transition: background var(--dur-1) var(--ease);
 }
+.system-row:hover { background: var(--paper-2); }
 .system-row__index { color: var(--orange-2); }
 .system-row__main h3 { font-size: var(--step-1); margin-bottom: var(--s-2); }
 .system-row__main p { color: var(--muted); font-size: .95rem; max-width: 62ch; }
@@ -180,7 +185,8 @@
 /* ===== CONTACT ===== */
 .contact-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
-.contact-card { border: var(--hairline); border-radius: var(--radius); padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
+.contact-card { border: var(--hairline); border-radius: var(--radius); padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; transition: transform var(--dur-2) var(--ease), border-color var(--dur-1) var(--ease); }
+.contact-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
 .contact-card .mono { color: var(--orange-2); }
 .contact-card address { font-style: normal; line-height: 1.55; }
 .contact-card a { text-decoration: none; font-weight: 500; }

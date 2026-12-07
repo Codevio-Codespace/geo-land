@@ -18,7 +18,13 @@ export async function ServicesAccordion({ locale = 'en' }: { locale?: Locale }) 
         const first = i === 0;
         const caption = s.deliverables || '';
         return (
-          <article className={first ? 'svc is-open' : 'svc'} id={s.anchor} key={s.id}>
+          <article
+            className={first ? 'svc is-open' : 'svc'}
+            id={s.anchor}
+            key={s.id}
+            data-reveal
+            data-reveal-delay={i * 60}
+          >
             <h3>
               <button
                 className="svc__head"

@@ -78,7 +78,7 @@ export default function AboutPage() {
             <h2 id="mission-title">Innovative. Dedicated. Reliable.</h2>
             <p className="lead">Our mission is to provide the highest quality services in order to meet client needs — hiring and training our team so that we do not just complete projects, but form lasting relationships. Based on our experience, one of our business components lies in institutional development, training and knowledge transfer. All our business areas are supported by senior-level consultancy, research and development.</p>
           </header>
-          <ul className="values">
+          <ul className="values" data-reveal>
             <li>
               <span className="mono">01 — Integrity</span>
               <h3>Lasting relationships</h3>
@@ -115,7 +115,7 @@ export default function AboutPage() {
             <h2 id="teams-title">The key to our success is its staff.</h2>
             <p className="lead">The hiring process is a highly competitive one. The selected members of our staff are not only successful academically, but eager and passionate in what they do.</p>
           </header>
-          <div className="teams-grid">
+          <div className="teams-grid" data-reveal>
             <article className="team-card">
               <picture>
                 <source type="image/webp" srcSet="assets/img/team/management-210.webp" />
@@ -171,7 +171,7 @@ export default function AboutPage() {
             <h2 id="certs-title">Certified and licensed.</h2>
             <p className="lead">After a successful completion of a review process by Bureau Veritas, Geo&amp;Land received its ISO 9001:2008 for GIS, geodetic, cadastre and project management — a token of the quality of services offered to our clients.</p>
           </header>
-          <div className="certs-grid">
+          <div className="certs-grid" data-reveal>
             <article className="cert-card">
               <button type="button" data-lightbox="certs" data-caption="ISO 9001:2008 — Bureau Veritas" aria-label="View ISO 9001:2008 certificate">
                 <picture>
@@ -218,7 +218,7 @@ export default function AboutPage() {
             <h2 id="clients-title">Trusted across industries and borders.</h2>
             <p className="lead">The list of our clients reflects the range of our projects and the professionalism with which we carry out the services — public and private, from different industries. Soon after our establishment we started to grow beyond our borders to include international organizations.</p>
           </header>
-          <div className="clients-band">
+          <div className="clients-band" data-reveal>
             <p className="mono muted">Selected organizations Geo&amp;Land has worked with, as cited in project records</p>
             <ul className="clients-band__list">
               <li>FAO — Food and Agriculture Organization of the UN</li>

@@ -73,7 +73,7 @@ export default function ServicesPage() {
             </div>
             <h2 id="caps-title">Built on standards.</h2>
           </header>
-          <ul className="caps">
+          <ul className="caps" data-reveal>
             <li>
               <span className="mono">01</span>
               <h3>Commercial &amp; open-source platforms</h3>

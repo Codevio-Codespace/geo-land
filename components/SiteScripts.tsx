@@ -103,6 +103,45 @@ function initYear(): void {
   });
 }
 
+function initCounters(): () => void {
+  const items = $$<HTMLElement>('[data-count]');
+  if (!items.length) return () => {};
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+
+  const animate = (el: HTMLElement) => {
+    const target = Number(el.dataset.count || '0');
+    const pad = Number(el.dataset.pad || '0');
+    const suffix = el.dataset.suffix || '';
+    const start = performance.now();
+    const duration = 1100;
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = String(Math.round(target * eased));
+      el.textContent = (pad ? value.padStart(pad, '0') : value) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(animate);
+    return () => {};
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        animate(entry.target as HTMLElement);
+      });
+    },
+    { threshold: 0.6 }
+  );
+  items.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
+
 function initLightbox(): () => void {
   const dialog = $<HTMLDialogElement>('.lightbox');
   if (!dialog) return () => {};
@@ -344,6 +383,7 @@ export function SiteScripts() {
       initLightbox(),
       initServices(),
       initForm(d.form),
+      initCounters(),
     ];
     initYear();
     return () => cleanups.forEach((fn) => fn());

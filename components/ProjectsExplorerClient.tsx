@@ -125,7 +125,7 @@ export function ProjectsExplorerClient({ projects, locale }: { projects: Explore
       dialog?.removeEventListener('click', onDialogClick);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [projects]);
+  }, [projects, filter]);
 
   return (
     <>
@@ -168,7 +168,7 @@ export function ProjectsExplorerClient({ projects, locale }: { projects: Explore
         </p>
       </noscript>
 
-      <div className="proj-list" id="proj-list" ref={listRef}>
+      <div className="proj-list" id="proj-list" key={filter} ref={listRef}>
         {visibleProjects.map((p) => (
           <button
             key={p.id}
@@ -176,6 +176,7 @@ export function ProjectsExplorerClient({ projects, locale }: { projects: Explore
             className="proj-row"
             data-cat={p.cat}
             data-slug={p.id}
+            style={{ animationDelay: `${Math.min(projects.indexOf(p), 10) * 30}ms` }}
             aria-label={d.openPrefix + p.title}
             onClick={() => openProject(p)}
           >

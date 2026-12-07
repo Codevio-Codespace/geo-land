@@ -148,7 +148,7 @@ export default function TechnologyPage() {
             </table>
           </div>
           <p className="airbus-band__caption">Source: Airbus Defence and Space product documentation, as published on geoland-kosova.com.</p>
-          <dl className="monitor-list">
+          <dl className="monitor-list" data-reveal>
             <div>
               <dt>Verde</dt>
               <dd>Crop analytics built on satellite and UAV imagery.</dd>
@@ -184,7 +184,7 @@ export default function TechnologyPage() {
             <h2 id="products-title">Software in national service.</h2>
             <p className="lead">Geo&amp;Land's software development department builds Web-GIS systems and registers on commercial and open source platforms — taking trade development and INSPIRE directives into account.</p>
           </header>
-          <ol className="systems">
+          <ol className="systems" data-reveal>
             <li className="system-row">
               <span className="mono system-row__index">01</span>
               <div className="system-row__main">

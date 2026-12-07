@@ -68,7 +68,7 @@ export default function ContactPage() {
               </div>
               <h2 id="contact-title">Reach us directly.</h2>
             </header>
-            <div className="contact-cards">
+            <div className="contact-cards" data-reveal>
               <div className="contact-card">
                 <span className="mono">Office 1</span>
                 <address>
