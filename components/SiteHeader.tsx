@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 const LINKS = [
   { key: 'home', href: '/', label: 'Home' },
@@ -42,6 +43,7 @@ export function SiteHeader() {
                 </Link>
               ))}
             </nav>
+            <ThemeToggle />
             <Link className="btn btn--orange btn--sm site-nav__cta" href="/contact">
               Start a project
             </Link>

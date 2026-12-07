@@ -9,6 +9,7 @@
   --orange: #ff5b04;
   --orange-2: #b84000;
   --orange-hover: #ff6e1f;
+  --on-orange: #16232a;
   --paper: #e4eef0;
   --paper-2: #d9e4e8;
   --paper-3: #cbd9dd;
@@ -43,10 +44,34 @@
   --dur-1: .18s; --dur-2: .35s; --dur-3: .6s; --dur-4: .9s;
 }
 
+:root { color-scheme: light; }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #dfe9ec;
+  --ink-2: #cfdde1;
+  --ink-3: #c3d5d9;
+  --green: #4da7ae;
+  --green-2: #7acbd0;
+  --orange: #ff5b04;
+  --orange-2: #ff8a4a;
+  --orange-hover: #ff7a33;
+  --paper: #0f191d;
+  --paper-2: #142227;
+  --paper-3: #1a2b31;
+  --sage: #a8c1c6;
+  --muted: #9fb2b8;
+  --muted-dark: #9fb2b8;
+  --line: rgba(228, 238, 240, .14);
+  --line-strong: rgba(228, 238, 240, .5);
+  --line-dark: rgba(228, 238, 240, .18);
+  --surface-ink: #0a1317;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 dialog[open] { position: fixed; inset: 0; margin: auto; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--paper); }
 html:focus-within { scroll-behavior: smooth; }
 body {
   background: var(--paper);
@@ -56,6 +81,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  transition: background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
 }
 img, svg, video, iframe { display: block; max-width: 100%; }
 [hidden] { display: none !important; }

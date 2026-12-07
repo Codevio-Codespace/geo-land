@@ -147,3 +147,25 @@ form input:focus, form textarea:focus, form select:focus {
   .admin-bar__inner { gap: var(--s-4); }
   .admin-nav { order: 3; width: 100%; overflow-x: auto; margin-left: 0; }
 }
+
+/* Keep the admin panel light even when the public site theme is dark */
+html[data-theme="dark"] {
+  color-scheme: light;
+  --ink: #16232a;
+  --ink-2: #1b2c35;
+  --ink-3: #243842;
+  --green: #075056;
+  --green-2: #0a5f64;
+  --orange: #ff5b04;
+  --orange-2: #b84000;
+  --orange-hover: #ff6e1f;
+  --paper: #e4eef0;
+  --paper-2: #d9e4e8;
+  --paper-3: #cbd9dd;
+  --sage: #a8c1c6;
+  --muted: #46585e;
+  --muted-dark: #9fb2b8;
+  --line: rgba(22, 35, 42, .16);
+  --line-strong: rgba(22, 35, 42, .55);
+  --line-dark: rgba(228, 238, 240, .18);
+}

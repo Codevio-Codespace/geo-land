@@ -225,3 +225,8 @@
 }
 
 
+
+/* ===== DARK THEME ===== */
+[data-theme="dark"] .map-embed iframe {
+  filter: invert(.92) hue-rotate(180deg) grayscale(.2) contrast(.9);
+}
