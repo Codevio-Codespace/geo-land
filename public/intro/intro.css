@@ -1,0 +1,639 @@
+/* ==========================================================================
+   Geo&Land — intro animation
+   Drop-in stylesheet. No build step, no framework dependency.
+   Palette + duration are set in intro.js (CONFIG). These are fallbacks.
+   ========================================================================== */
+
+:root {
+  --gl-ink: #16232a;
+  --gl-ink-2: #1b2c35;
+  --gl-ink-3: #243842;
+  --gl-green: #075056;
+  --gl-green-2: #0a5f64;
+  --gl-orange: #ff5b04;
+  --gl-paper: #e4eef0;
+  --gl-sage: #a8c1c6;
+  --gl-muted: #9fb2b8;
+  --gl-gutter: clamp(1.25rem, 4vw, 3rem);
+  --gl-ease: cubic-bezier(.16, 1, .3, 1);
+  --gl-ease-soft: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* The boot veil is rendered by the tiny gate script in <head>, before the
+   overlay is created. It prevents a flash of the finished hero on first paint. */
+html.gl-intro-pending::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  /* Above hosting badges / consent widgets so the skip control is never
+     covered during the intro. */
+  z-index: 2147483646;
+  background: var(--gl-ink);
+}
+
+html.gl-intro-running,
+html.gl-intro-pending {
+  scroll-behavior: auto;
+}
+
+/* While the intro runs, the real hero contour is held back. The intro supplies
+   an exact clone and hands over to these paths during the reveal. */
+html.gl-intro-running .hero-home__contour {
+  opacity: 0 !important;
+}
+
+html.gl-intro-reveal .hero-home__contour {
+  opacity: var(--gl-contour-opacity, .22) !important;
+  transition: opacity .5s var(--gl-ease);
+}
+
+/* Kill the site's draw-in animation once the intro has owned the contours.
+   `gl-intro-done` deliberately stays on <html> for the rest of the page view:
+   removing it would restart the dash animation and double-draw the lines. */
+html.gl-intro-running .hero-home__contour path,
+html.gl-intro-done .hero-home__contour path {
+  animation: none !important;
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Overlay shell
+   -------------------------------------------------------------------------- */
+
+.gl-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  contain: layout paint style;
+  background: var(--gl-ink);
+  color: var(--gl-paper);
+  font-family: var(--font-mono, "IBM Plex Mono", Consolas, monospace);
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 1;
+  transition: opacity .55s var(--gl-ease);
+}
+
+.gl-intro.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gl-intro.is-skipping {
+  transition-duration: .2s;
+}
+
+.gl-intro__visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The background lives in CSS, not the canvas: a survey grid + a soft glow
+   that can fade to paper on the compositor while Canvas only redraws geometry. */
+.gl-intro__bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--gl-ink);
+}
+
+.gl-intro__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(168, 193, 198, .07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 193, 198, .07) 1px, transparent 1px);
+  background-size: clamp(68px, 8.4vw, 120px) clamp(68px, 8.4vw, 120px);
+}
+
+.gl-intro__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    rgba(10, 95, 100, .23) 0%,
+    rgba(10, 95, 100, .06) 43%,
+    rgba(10, 95, 100, 0) 68%
+  );
+}
+
+/* A separate paper layer fades in above the survey-grid layer. Animating only
+   opacity keeps the dark-to-paper hand-off on the compositor. */
+.gl-intro__paper {
+  position: absolute;
+  inset: 0;
+  background-color: var(--gl-paper);
+  opacity: 0;
+  transition: opacity .95s var(--gl-ease);
+}
+
+.gl-intro.is-light .gl-intro__paper {
+  opacity: 1;
+}
+
+.gl-intro__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gl-intro__frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(228, 238, 240, .09);
+  pointer-events: none;
+  transition: opacity .5s var(--gl-ease);
+}
+
+.gl-intro__frame::before,
+.gl-intro__frame::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255, 91, 4, .7);
+  border-style: solid;
+}
+
+.gl-intro__frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.gl-intro__frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.gl-intro__grain {
+  position: absolute;
+  inset: 0;
+  opacity: .09;
+  background-image: radial-gradient(rgba(228, 238, 240, .16) .55px, transparent .75px);
+  background-size: 3px 3px;
+  pointer-events: none;
+  transition: opacity .45s var(--gl-ease);
+}
+
+.gl-intro__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 92% at 50% 45%, rgba(9, 17, 21, 0) 35%, rgba(9, 17, 21, .52) 100%);
+  transition: opacity .55s var(--gl-ease);
+}
+
+.gl-intro.is-composing .gl-intro__frame,
+.gl-intro.is-composing .gl-intro__grain,
+.gl-intro.is-composing .gl-intro__vignette {
+  opacity: 0;
+}
+
+/* Exact clone of the real hero contour SVG. JS positions it over #hero and
+   copies the source paths + their computed styling. */
+.gl-intro__final {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  color: var(--gl-green-2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gl-intro__final path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+/* --------------------------------------------------------------------------
+   HUD
+   -------------------------------------------------------------------------- */
+
+.gl-intro__hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  color: var(--gl-paper);
+  transition: opacity .5s var(--gl-ease);
+}
+
+.gl-intro.is-composing .gl-intro__hud {
+  opacity: 0;
+}
+
+.gl-intro__brand {
+  position: absolute;
+  top: clamp(1.2rem, 3.2vw, 2rem);
+  left: var(--gl-gutter);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: gl-hud-in .8s var(--gl-ease) .2s forwards;
+}
+
+.gl-intro__mark {
+  display: block;
+  width: 28px;
+  height: 31px;
+  flex: none;
+  color: var(--gl-paper);
+}
+
+.gl-intro__word {
+  font-family: var(--font-display, "Schibsted Grotesk", "Segoe UI", sans-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1;
+  color: var(--gl-paper);
+}
+
+.gl-intro__word em {
+  font-style: normal;
+  color: var(--gl-orange);
+}
+
+.gl-intro__meta {
+  position: absolute;
+  top: clamp(1.25rem, 3.2vw, 2rem);
+  right: var(--gl-gutter);
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  font-size: .61rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gl-muted);
+  opacity: 0;
+  animation: gl-hud-in .8s var(--gl-ease) .45s forwards;
+}
+
+.gl-intro__meta span:first-child {
+  color: var(--gl-paper);
+}
+
+.gl-intro__meta span:last-child::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: .55em;
+  border-radius: 50%;
+  background: var(--gl-orange);
+  box-shadow: 0 0 0 3px rgba(255, 91, 4, .12);
+  vertical-align: .08em;
+}
+
+.gl-intro__coords {
+  position: absolute;
+  left: var(--gl-gutter);
+  bottom: clamp(7.5rem, 17vh, 11rem);
+  display: grid;
+  gap: .2rem;
+  margin: 0;
+  padding-left: .9rem;
+  border-left: 1px solid rgba(255, 91, 4, .75);
+  font-size: .67rem;
+  font-weight: 500;
+  letter-spacing: .11em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  color: var(--gl-sage);
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity .8s var(--gl-ease), transform .8s var(--gl-ease);
+}
+
+.gl-intro__coords > span:first-child {
+  color: var(--gl-paper);
+}
+
+.gl-intro__coord-meta {
+  display: none;
+}
+
+.gl-intro__mini-elev {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  white-space: nowrap;
+}
+
+.gl-intro__mini-elev i {
+  display: inline-block;
+  width: 26px;
+  height: 7px;
+  border-left: 1px solid rgba(168, 193, 198, .55);
+  background: repeating-linear-gradient(
+    to right,
+    rgba(168, 193, 198, .55) 0,
+    rgba(168, 193, 198, .55) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.gl-intro.is-lines .gl-intro__coords {
+  opacity: 1;
+  transform: none;
+}
+
+.gl-intro.is-composing .gl-intro__coords {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition-duration: .4s;
+}
+
+.gl-intro__elev {
+  position: absolute;
+  top: 42%;
+  right: var(--gl-gutter);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: start;
+  column-gap: .65rem;
+  row-gap: .35rem;
+  color: var(--gl-sage);
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity .8s var(--gl-ease) .1s, transform .8s var(--gl-ease) .1s;
+}
+
+.gl-intro.is-lines .gl-intro__elev {
+  opacity: 1;
+  transform: none;
+}
+
+.gl-intro.is-composing .gl-intro__elev {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition-duration: .4s;
+}
+
+.gl-intro__elev-label {
+  font-size: .56rem;
+  letter-spacing: .14em;
+  color: var(--gl-muted);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  justify-self: end;
+}
+
+.gl-intro__elev-value {
+  font-family: var(--font-mono, "IBM Plex Mono", Consolas, monospace);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--gl-paper);
+  white-space: nowrap;
+}
+
+.gl-intro__elev-value small {
+  margin-left: .35em;
+  font-size: .58rem;
+  color: var(--gl-sage);
+}
+
+.gl-intro__elev-scale {
+  grid-column: 2;
+  width: 52px;
+  height: clamp(82px, 15vh, 138px);
+  border-left: 1px solid rgba(168, 193, 198, .4);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(168, 193, 198, .55) 0,
+    rgba(168, 193, 198, .55) 1px,
+    transparent 1px,
+    transparent 11px
+  );
+  opacity: .7;
+}
+
+.gl-intro__footer {
+  position: absolute;
+  left: var(--gl-gutter);
+  bottom: clamp(1.35rem, 3vw, 1.9rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.7rem;
+  align-items: center;
+  font-size: .56rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--gl-muted);
+  opacity: 0;
+  animation: gl-hud-in .8s var(--gl-ease) .65s forwards;
+}
+
+.gl-intro__footer span + span::before {
+  content: "/";
+  margin-right: 1.7rem;
+  color: rgba(228, 238, 240, .28);
+}
+
+/* Skip control lives outside the aria-hidden visual layer. */
+.gl-intro__skip {
+  position: absolute;
+  right: var(--gl-gutter);
+  bottom: clamp(1.25rem, 3vw, 1.8rem);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 44px;
+  padding: .68rem .9rem .68rem 1rem;
+  border: 1px solid rgba(228, 238, 240, .3);
+  border-radius: 2px;
+  background: rgba(22, 35, 42, .42);
+  color: var(--gl-paper);
+  font-family: var(--font-mono, "IBM Plex Mono", Consolas, monospace);
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color .2s var(--gl-ease),
+    border-color .2s var(--gl-ease),
+    background-color .2s var(--gl-ease);
+}
+
+.gl-intro__skip:hover {
+  color: var(--gl-orange);
+  border-color: var(--gl-orange);
+  background: rgba(22, 35, 42, .72);
+}
+
+.gl-intro__skip:focus-visible {
+  outline: 2px solid var(--gl-orange);
+  outline-offset: 3px;
+}
+
+.gl-intro__skip-key {
+  padding-left: .75rem;
+  border-left: 1px solid rgba(228, 238, 240, .22);
+  color: var(--gl-muted);
+  font-size: .55rem;
+  letter-spacing: .08em;
+}
+
+.gl-intro.is-composing .gl-intro__skip {
+  color: var(--gl-ink);
+  border-color: rgba(22, 35, 42, .24);
+  background: rgba(228, 238, 240, .72);
+}
+
+.gl-intro.is-composing .gl-intro__skip:hover {
+  color: var(--gl-orange);
+  border-color: var(--gl-orange);
+}
+
+.gl-intro.is-composing .gl-intro__skip-key {
+  color: rgba(22, 35, 42, .6);
+  border-left-color: rgba(22, 35, 42, .18);
+}
+
+/* On a dark theme the "paper" layer is dark too, so keep the skip control light. */
+[data-theme="dark"] .gl-intro.is-composing .gl-intro__skip {
+  color: rgba(228, 238, 240, .82);
+  border-color: rgba(228, 238, 240, .3);
+  background: rgba(5, 8, 9, .55);
+}
+
+[data-theme="dark"] .gl-intro.is-composing .gl-intro__skip:hover {
+  color: var(--gl-orange);
+  border-color: var(--gl-orange);
+}
+
+[data-theme="dark"] .gl-intro.is-composing .gl-intro__skip-key {
+  color: rgba(228, 238, 240, .55);
+  border-left-color: rgba(228, 238, 240, .22);
+}
+
+.gl-intro.is-leaving .gl-intro__skip {
+  opacity: 0;
+}
+
+@keyframes gl-hud-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Focus target after the reveal. Programmatic focus should not paint a ring. */
+.gl-intro-focus:focus {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 719px) {
+  .gl-intro__frame {
+    inset: 8px;
+  }
+
+  .gl-intro__meta,
+  .gl-intro__elev {
+    display: none;
+  }
+
+  .gl-intro__brand {
+    top: 1.15rem;
+  }
+
+  .gl-intro__mark {
+    width: 24px;
+    height: 27px;
+  }
+
+  .gl-intro__word {
+    font-size: .92rem;
+  }
+
+  .gl-intro__coords {
+    bottom: 6.9rem;
+    font-size: .59rem;
+    letter-spacing: .08em;
+    gap: .15rem;
+  }
+
+  .gl-intro__coord-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .85rem;
+    margin-top: .45rem;
+    padding-top: .4rem;
+    border-top: 1px solid rgba(168, 193, 198, .18);
+    font-size: .5rem;
+    color: var(--gl-muted);
+  }
+
+  .gl-intro__footer {
+    bottom: 1.25rem;
+    right: 8.2rem;
+    display: block;
+    max-width: 56vw;
+    font-size: .5rem;
+    letter-spacing: .08em;
+  }
+
+  .gl-intro__footer span {
+    display: block;
+  }
+
+  .gl-intro__footer span + span::before {
+    display: none;
+  }
+
+  .gl-intro__skip {
+    right: max(1.1rem, env(safe-area-inset-right));
+    bottom: max(1.1rem, calc(env(safe-area-inset-bottom) + .65rem));
+    gap: .55rem;
+    padding: .65rem .8rem;
+    font-size: .65rem;
+  }
+
+  .gl-intro__skip-key {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .gl-intro__footer,
+  .gl-intro__elev {
+    display: none;
+  }
+
+  .gl-intro__coords {
+    bottom: 5.4rem;
+  }
+}
+
+/* Safety net for assistive settings and JS fallbacks. */
+@media (prefers-reduced-motion: reduce) {
+  html.gl-intro-pending::before {
+    display: none;
+  }
+
+  .gl-intro {
+    display: none !important;
+  }
+}

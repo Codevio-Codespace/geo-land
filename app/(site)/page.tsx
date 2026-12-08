@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { FeaturedProjects } from '@/components/FeaturedProjects';
 import { ServicesIndex } from '@/components/ServicesIndex';
 
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main id="main">
+    <>
+      <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -213,6 +215,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </main>
+      </main>
+      <Script src="/intro/intro.js" strategy="afterInteractive" />
+    </>
   );
 }
