@@ -19,11 +19,14 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <link rel="stylesheet" href="/assets/css/base.css" precedence="site" />
       <link rel="stylesheet" href="/assets/css/components.css" precedence="site" />
       <link rel="stylesheet" href="/assets/css/pages.css" precedence="site" />
-      <SiteHeader />
-      {children}
-      <Lightbox />
-      <SiteFooter />
-      <SiteScripts />
+      <link rel="stylesheet" href="/intro/intro.css" precedence="intro" />
+      <div id="root">
+        <SiteHeader />
+        {children}
+        <Lightbox />
+        <SiteFooter />
+        <SiteScripts />
+      </div>
     </>
   );
 }
